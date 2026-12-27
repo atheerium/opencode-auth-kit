@@ -120,15 +120,16 @@ provider-plugin authors can depend on it (which also counts downloads).
     and plan tier from `GET /v1/credits`, AI Gateway credit balance when no Token Pass.
   - Docs: `README.md` (5-line usage, plugin list, publish + `magpie-plugin` topic listing),
     `docs/HOWTO.md` (20-minute walkthrough), package/plugin READMEs.
-  - Tests: 27 kit tests (normalisation, api-key hooks, device-code against a local mock OAuth
-    server, refresh lock, stale/timeout lock, CLI) + 13 plugin tests against a local mock
-    gateway. Gate green: `npm run typecheck && npm test && npm run build` (40 tests, 0 fail).
+  - Tests: 28 kit tests (normalisation, api-key hooks, device-code against a local mock OAuth
+    server, refresh lock, stale/timeout lock, CLI, and the generated skeleton building and
+    passing its own test against workspace deps) + 13 plugin tests against a local mock
+    gateway. Gate green: `npm run typecheck && npm test && npm run build` (41 tests, 0 fail).
   - Not verified (no credentials, local only): live Vercel Token Pass key against
     `https://ai-gateway.vercel.sh/v1` (`magpie provider test`, `magpie quota`, a real
     `/responses` chat), real OpenCode 1.x/magpie loading in a sandbox (magpie is not
-    installed here), and the generated CLI skeleton after `npm install` (the kit is not on
-    npm yet). OpenCode 2.x `Plugin.define` bridge, `oauth-pkce` and `cookie-import` are out
-    of v0.1.
+    installed here), and the generated CLI skeleton after a real `npm install` (the kit is
+    not on npm yet; the skeleton build test symlinks this workspace's `node_modules`).
+    OpenCode 2.x `Plugin.define` bridge, `oauth-pkce` and `cookie-import` are out of v0.1.
   - Next: publish `opencode-auth-kit` and `vercel-token-pass-auth` to npm (user), add
     `repository` + `magpie-plugin` topic, verify with a real key, then build the next
     ticket (dl.new via its custom device flow, Otari) and add an OpenCode 2 bridge.

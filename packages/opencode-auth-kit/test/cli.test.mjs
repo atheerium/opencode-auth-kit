@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -86,6 +86,27 @@ test('create-opencode-auth-plugin refuses to overwrite an existing folder', asyn
     assert.equal(second.code, 1)
     assert.match(second.stderr, /already exists/)
     assert.equal(await readFile(join(dir, 'acme-auth', 'README.md'), 'utf8'), 'keep me')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('the generated skeleton builds and passes its own test', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'oak-cli-build-'))
+  try {
+    const result = await runCli(['acme', '--dir', dir, '--base-url', 'https://api.acme.example/v1'])
+    assert.equal(result.code, 0, result.stderr)
+    const folder = join(dir, 'acme-auth')
+    // Resolve opencode-auth-kit and the build tools from this workspace without publishing.
+    const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+    await symlink(join(repoRoot, 'node_modules'), join(folder, 'node_modules'), 'dir')
+    const env = { ...process.env }
+    delete env.NODE_TEST_CONTEXT // the outer test runner sets this; the nested report needs a clean env
+    const { stdout } = await run('npm', ['test'], { cwd: folder, env })
+    assert.match(stdout, /pass 1/)
+    assert.match(stdout, /fail 0/)
+    const built = await stat(join(folder, 'dist', 'index.js'))
+    assert.ok(built.isFile())
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

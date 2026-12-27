@@ -107,4 +107,28 @@ provider-plugin authors can depend on it (which also counts downloads).
 
 ## Status (update after each working session)
 
-- v0.1: not started
+- v0.1: **done** on 2026-12-27 (local only; nothing published, pushed or posted).
+  - Research: `docs/RESEARCH.md` — 66 provider plugins with npm downloads, the v1/OpenCode 2
+    plugin APIs, candidates (Vercel Token Pass, dl.new, Otari, Cerebras Code) and the pick.
+  - Kit: `packages/opencode-auth-kit` — `defineProviderAuth`, `api-key` and RFC 8628
+    `device-code` flows (pending/slow_down/expired/denied), host-owned token storage with
+    refresh through `auth.refresh` + a lock file (+ `client.auth.lock`) and 401 retry,
+    optional live `models.fetch`, `quota.fetch` → magpie usage windows, and the
+    `create-opencode-auth-plugin <id>` CLI (`--device-code`). Zero runtime dependencies.
+  - Proof: `plugins/vercel-token-pass-auth` — provider id `vercel-token-pass`, API-key
+    sign-in, 9 featured Token Pass models with live catalog limits, 5-hour + monthly quota
+    and plan tier from `GET /v1/credits`, AI Gateway credit balance when no Token Pass.
+  - Docs: `README.md` (5-line usage, plugin list, publish + `magpie-plugin` topic listing),
+    `docs/HOWTO.md` (20-minute walkthrough), package/plugin READMEs.
+  - Tests: 27 kit tests (normalisation, api-key hooks, device-code against a local mock OAuth
+    server, refresh lock, stale/timeout lock, CLI) + 13 plugin tests against a local mock
+    gateway. Gate green: `npm run typecheck && npm test && npm run build` (40 tests, 0 fail).
+  - Not verified (no credentials, local only): live Vercel Token Pass key against
+    `https://ai-gateway.vercel.sh/v1` (`magpie provider test`, `magpie quota`, a real
+    `/responses` chat), real OpenCode 1.x/magpie loading in a sandbox (magpie is not
+    installed here), and the generated CLI skeleton after `npm install` (the kit is not on
+    npm yet). OpenCode 2.x `Plugin.define` bridge, `oauth-pkce` and `cookie-import` are out
+    of v0.1.
+  - Next: publish `opencode-auth-kit` and `vercel-token-pass-auth` to npm (user), add
+    `repository` + `magpie-plugin` topic, verify with a real key, then build the next
+    ticket (dl.new via its custom device flow, Otari) and add an OpenCode 2 bridge.

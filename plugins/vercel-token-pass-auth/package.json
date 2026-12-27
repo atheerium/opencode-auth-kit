@@ -1,0 +1,59 @@
+{
+  "name": "vercel-token-pass-auth",
+  "version": "0.1.0",
+  "description": "OpenCode / magpie provider plugin: Vercel Token Pass coding plan (AI Gateway) with API-key sign-in, curated models and Token Pass quota windows.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-provider",
+    "opencode-auth",
+    "magpie",
+    "magpie-plugin",
+    "vercel",
+    "token-pass",
+    "ai-gateway",
+    "auth",
+    "provider"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "opencode-auth-kit": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "magpie": {
+    "name": "Vercel Token Pass",
+    "maxConcurrency": 4,
+    "summary": {
+      "en": "Vercel Token Pass ($5/$20 AI Gateway coding plan): API-key sign-in, the 9 featured models, and 5-hour + monthly Token Pass quota from /v1/credits.",
+      "zh": "通过 Vercel AI Gateway 使用 Token Pass 编程套餐：API Key 登录、9 个精选模型，并从 /v1/credits 读取 5 小时与月度额度。"
+    }
+  }
+}

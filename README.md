@@ -1,5 +1,7 @@
 # opencode-auth-kit
 
+Part of the [Atheerium](https://atheerium.com) toolkit.
+
 Turn "add a provider-auth plugin to OpenCode / Magpie" into a 20-minute job.
 
 `opencode-auth-kit` is a tiny, dependency-free TypeScript kit for building **OpenCode v1 / magpie

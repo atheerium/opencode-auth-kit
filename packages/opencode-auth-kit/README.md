@@ -1,5 +1,7 @@
 # opencode-auth-kit
 
+Part of the [Atheerium](https://atheerium.com) toolkit.
+
 Build OpenCode v1 / magpie provider-auth plugins in 20 minutes: API-key and OAuth device-code
 flows, host-owned token storage with locked refresh, model lists and a quota helper.
 

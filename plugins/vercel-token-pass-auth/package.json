@@ -1,6 +1,6 @@
 {
   "name": "vercel-token-pass-auth",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "OpenCode / magpie provider plugin: Vercel Token Pass coding plan (AI Gateway) with API-key sign-in, curated models and Token Pass quota windows.",
   "type": "module",
   "main": "./dist/index.js",
@@ -60,7 +60,7 @@
     "type": "git",
     "url": "git+https://github.com/atheerium/opencode-auth-kit.git"
   },
-  "homepage": "https://github.com/atheerium/opencode-auth-kit#readme",
+  "homepage": "https://atheerium.com",
   "bugs": {
     "url": "https://github.com/atheerium/opencode-auth-kit/issues"
   }

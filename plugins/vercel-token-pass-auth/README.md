@@ -1,5 +1,7 @@
 # Vercel Token Pass for OpenCode and magpie
 
+Part of the [Atheerium](https://atheerium.com) toolkit.
+
 OpenCode / magpie provider-auth plugin for **Vercel Token Pass** and **Token Pass Plus**,
 Vercel's monthly coding plans on AI Gateway ($5 and $20 per month). Provider id:
 `vercel-token-pass`.

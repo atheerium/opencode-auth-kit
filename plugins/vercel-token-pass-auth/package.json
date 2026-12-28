@@ -1,6 +1,6 @@
 {
   "name": "vercel-token-pass-auth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenCode / magpie provider plugin: Vercel Token Pass coding plan (AI Gateway) with API-key sign-in, curated models and Token Pass quota windows.",
   "type": "module",
   "main": "./dist/index.js",
@@ -53,7 +53,15 @@
     "maxConcurrency": 4,
     "summary": {
       "en": "Vercel Token Pass ($5/$20 AI Gateway coding plan): API-key sign-in, the 9 featured models, and 5-hour + monthly Token Pass quota from /v1/credits.",
-      "zh": "通过 Vercel AI Gateway 使用 Token Pass 编程套餐：API Key 登录、9 个精选模型，并从 /v1/credits 读取 5 小时与月度额度。"
+      "zh": "\u901a\u8fc7 Vercel AI Gateway \u4f7f\u7528 Token Pass \u7f16\u7a0b\u5957\u9910\uff1aAPI Key \u767b\u5f55\u30019 \u4e2a\u7cbe\u9009\u6a21\u578b\uff0c\u5e76\u4ece /v1/credits \u8bfb\u53d6 5 \u5c0f\u65f6\u4e0e\u6708\u5ea6\u989d\u5ea6\u3002"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atheerium/opencode-auth-kit.git"
+  },
+  "homepage": "https://github.com/atheerium/opencode-auth-kit#readme",
+  "bugs": {
+    "url": "https://github.com/atheerium/opencode-auth-kit/issues"
   }
 }
